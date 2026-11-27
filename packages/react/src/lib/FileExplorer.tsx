@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import {
-  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, parentPath,
+  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type FileItem, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
 } from '@kinora/file-explorer-core';
 
@@ -37,7 +37,7 @@ export function FileExplorer({
   const [showTree, setShowTree] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
-  useEffect(() => { void store.init(); return () => store.dispose(); }, [store]);
+  useEffect(() => { installFileIcons(); void store.init(); return () => store.dispose(); }, [store]);
   useEffect(() => { onSelect?.(state.selected); }, [state.selected, onSelect]);
 
   const crumbs = breadcrumbs(state.path, rootName);
@@ -49,10 +49,7 @@ export function FileExplorer({
     else if (e.key === 'Backspace') void store.navigate(parentPath(state.path));
   };
   const sortMark = (key: SortKey) => state.sort.key === key ? (state.sort.direction === 'asc' ? ' ▲' : ' ▼') : '';
-  const Icon = ({ item }: { item: FileItem }) => {
-    const rule = (store.icons).ruleFor(item);
-    return <i className={`bi ${rule.icon} kfe-icon ${item.isFolder ? 'kfe-folder-icon' : `text-${rule.color}`}`} aria-hidden="true" />;
-  };
+  const icon = (item: FileItem, size: number) => <FileIcon store={store} item={item} size={size} />;
 
   return (
     <div className={`kfe ${themeClass}`} data-kfe-mode={mode} style={{ height }} role="application" aria-label="File explorer">
@@ -117,7 +114,7 @@ export function FileExplorer({
               {state.visibleItems.map((item) => (
                 <div key={item.path} className="kfe-row" role="row" tabIndex={0} aria-selected={state.selected?.path === item.path}
                   onClick={() => void store.select(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
-                  <span className="kfe-name" title={item.path}><Icon item={item} />{item.name}</span>
+                  <span className="kfe-name" title={item.path}>{icon(item, 24)}{item.name}</span>
                   <span>{formatSize(item.size)}</span>
                   <span>{formatDate(item.modified)}</span>
                 </div>
@@ -129,7 +126,7 @@ export function FileExplorer({
                 <div key={item.path} className="kfe-tile" tabIndex={0} role="button" aria-selected={state.selected?.path === item.path}
                   style={state.selected?.path === item.path ? { background: 'var(--kfe-selected)' } : undefined}
                   onClick={() => void store.select(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
-                  <Icon item={item} /><div className="text-truncate" title={item.name}>{item.name}</div>
+                  {icon(item, 48)}<div className="text-truncate" title={item.name}>{item.name}</div>
                 </div>
               ))}
             </div>
@@ -157,7 +154,7 @@ function TreeNode({ store, path, name, depth }: { store: FileExplorerStore; path
           <i className={`bi ${expanded ? 'bi-chevron-down' : 'bi-chevron-right'}`} />
         </button>
         <span className="text-truncate" onClick={() => void store.navigate(path)}>
-          <i className="bi bi-folder-fill kfe-folder-icon" aria-hidden="true" /> {name}
+          <svg className="kfe-icon" width={16} height={16} aria-hidden="true"><use href="#kfe-folder-sm" /></svg> {name}
         </span>
       </div>
       {expanded && children.map((c) => <TreeNode key={c.path} store={store} path={c.path} name={c.name} depth={depth + 1} />)}
@@ -174,8 +171,12 @@ function Details({ item, store }: { item: FileItem; store: FileExplorerStore }) 
   ];
   return (
     <div>
-      <div className="d-flex align-items-center gap-2"><i className={`bi ${rule.icon} kfe-icon ${item.isFolder ? 'kfe-folder-icon' : `text-${rule.color}`}`} /><strong className="text-break">{item.name}</strong></div>
+      <div className="d-flex align-items-center gap-2"><FileIcon store={store} item={item} size={40} /><strong className="text-break">{item.name}</strong></div>
       <dl>{rows.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
   );
+}
+
+function FileIcon({ store, item, size }: { store: FileExplorerStore; item: FileItem; size: number }) {
+  return <svg className="kfe-icon" width={size} height={size} aria-hidden="true" focusable="false"><use href={store.icons.iconHref(item, size)} /></svg>;
 }

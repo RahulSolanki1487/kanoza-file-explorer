@@ -12,6 +12,10 @@ describe('<FileExplorer>', () => {
     fireEvent.doubleClick(within(screen.getByRole('grid')).getByText('Documents'));
     await screen.findByText('Q3-report.pdf');
 
+    const pdfRow = within(screen.getByRole('grid')).getByText('Q3-report.pdf').closest('[role="row"]')!;
+    expect(pdfRow.querySelector('use')).toHaveAttribute('href', '#kfe-pdf-sm'); // icon chosen by file type
+    expect(document.getElementById('kfe-icon-sprite')).not.toBeNull();            // sprite is in the page
+
     fireEvent.click(screen.getByText('Q3-report.pdf'));
     await waitFor(() => expect(screen.getByText('Hot')).toBeInTheDocument()); // provider metadata in the details panel
 

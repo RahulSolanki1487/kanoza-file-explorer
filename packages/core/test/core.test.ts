@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  FileExplorerStore, HttpFileProvider, IconRegistry, MemoryFileProvider, breadcrumbs, formatSize,
+  DEFAULT_ICON_RULES, FILE_ICON_IDS, FileExplorerStore, HttpFileProvider, IconRegistry, installFileIcons, MemoryFileProvider, breadcrumbs, formatSize,
   matchesFilters, sortItems, type FileItem,
 } from '../src';
 
@@ -18,16 +18,56 @@ const now = () => new Date('2026-11-27T00:00:00Z');
 
 describe('icons', () => {
   const icons = new IconRegistry();
-  it('maps by extension, case-insensitively, with folder and fallback rules', () => {
-    expect(icons.ruleFor({ name: 'a.PDF', isFolder: false }).icon).toBe('bi-file-earmark-pdf');
+  it('picks the sprite symbol by extension, case-insensitively, with folder and fallback symbols', () => {
+    expect(icons.symbolId({ name: 'a.PDF', isFolder: false }, 48)).toBe('kfe-pdf');
+    expect(icons.symbolId({ name: 'photo.PNG', isFolder: false }, 64)).toBe('kfe-png');
+    expect(icons.symbolId({ name: 'docs', isFolder: true }, 48)).toBe('kfe-folder');
+    expect(icons.symbolId({ name: 'noext', isFolder: false }, 48)).toBe('kfe-file');
+    expect(icons.symbolId({ name: '.gitignore', isFolder: false }, 48)).toBe('kfe-file');
     expect(icons.kindOf({ name: 'photo.PNG', isFolder: false })).toBe('image');
     expect(icons.kindOf({ name: 'docs', isFolder: true })).toBe('folder');
     expect(icons.kindOf({ name: 'noext', isFolder: false })).toBe('other');
-    expect(icons.kindOf({ name: '.gitignore', isFolder: false })).toBe('other');
+  });
+  it('uses the simplified -sm artwork at 24px and below, detailed artwork above', () => {
+    const pdf = { name: 'a.pdf', isFolder: false };
+    expect(icons.symbolId(pdf, 16)).toBe('kfe-pdf-sm');
+    expect(icons.symbolId(pdf, 24)).toBe('kfe-pdf-sm');
+    expect(icons.symbolId(pdf, 32)).toBe('kfe-pdf');
+    expect(icons.symbolId(pdf)).toBe('kfe-pdf-sm');
+    expect(icons.iconHref(pdf, 64)).toBe('#kfe-pdf');
+  });
+  it('reuses another icon for extensions the sheet has no symbol for', () => {
+    expect(icons.symbolId({ name: 'a.jpeg', isFolder: false }, 48)).toBe('kfe-jpg');
+    expect(icons.symbolId({ name: 'a.yml', isFolder: false }, 48)).toBe('kfe-yaml');
+    expect(icons.symbolId({ name: 'a.tar', isFolder: false }, 48)).toBe('kfe-zip');
+  });
+  it('every default rule extension resolves to a real symbol (no broken icons)', () => {
+    const ids = new Set<string>(FILE_ICON_IDS);
+    for (const rule of DEFAULT_ICON_RULES)
+      for (const ext of rule.extensions)
+        for (const size of [16, 64]) {
+          const id = icons.symbolId({ name: `x.${ext}`, isFolder: false }, size).replace('kfe-', '');
+          expect(ids.has(id), `${ext} @${size} -> ${id}`).toBe(true);
+        }
   });
   it('accepts custom rules', () => {
-    const custom = new IconRegistry([{ kind: 'code', extensions: ['foo'], icon: 'x', color: 'y', label: 'Foo' }]);
-    expect(custom.ruleFor({ name: 'a.foo', isFolder: false }).icon).toBe('x');
+    const custom = new IconRegistry([{ kind: 'code', extensions: ['foo'], label: 'Foo' }], { foo: 'pdf' });
+    expect(custom.symbolId({ name: 'a.foo', isFolder: false }, 48)).toBe('kfe-pdf');
+    expect(custom.ruleFor({ name: 'a.foo', isFolder: false }).label).toBe('Foo');
+  });
+  it('installs the sprite once', () => {
+    const host = { id: '', innerHTML: '' } as unknown as HTMLElement;
+    const calls: unknown[] = [];
+    const doc = {
+      getElementById: (id: string) => (calls.length ? host : null),
+      createElement: () => host,
+      body: { prepend: (el: unknown) => calls.push(el) },
+    } as unknown as Document;
+    installFileIcons(doc);
+    installFileIcons(doc);
+    expect(calls).toHaveLength(1);
+    expect(host.id).toBe('kfe-icon-sprite');
+    expect(host.innerHTML).toContain('id="kfe-pdf-sm"');
   });
 });
 

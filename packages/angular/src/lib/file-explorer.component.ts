@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, output, signal, untracked,
 } from '@angular/core';
 import {
-  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, parentPath,
+  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type ExplorerState, type FileItem, type FileKind, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
 } from '@kinora/file-explorer-core';
 import { TreeNodeComponent } from './tree-node';
@@ -65,6 +65,7 @@ export class FileExplorerComponent {
   protected readonly formatDate = formatDate;
 
   constructor() {
+    installFileIcons();
     let unsubscribe: (() => void) | undefined;
     effect(() => {
       const store = this.store();
@@ -79,9 +80,8 @@ export class FileExplorerComponent {
     inject(DestroyRef).onDestroy(() => { unsubscribe?.(); this.store().dispose(); });
   }
 
-  protected iconClass(item: FileItem): string {
-    const rule = this.store().icons.ruleFor(item);
-    return `bi ${rule.icon} kfe-icon ${item.isFolder ? 'kfe-folder-icon' : 'text-' + rule.color}`;
+  protected iconHref(item: FileItem, size: number): string {
+    return this.store().icons.iconHref(item, size);
   }
   protected sortMark(key: SortKey): string {
     const { sort } = this.state();

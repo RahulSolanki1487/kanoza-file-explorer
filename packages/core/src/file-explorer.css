@@ -23,7 +23,6 @@
   --kfe-hover: #f5f5f5;
   --kfe-selected: #ebf3fc;      /* selected row / tree node */
   --kfe-focus: #0f6cbd;
-  --kfe-folder: #dca100;        /* folder icon colour */
   --kfe-danger: #c50f1f;
 
   font-family: var(--kfe-font);
@@ -50,14 +49,14 @@
   --kfe-text: #242424; --kfe-text-muted: #616161;
   --kfe-brand: #0f6cbd; --kfe-brand-rgb: 15, 108, 189; --kfe-brand-contrast: #ffffff;
   --kfe-hover: #f5f5f5; --kfe-selected: #ebf3fc; --kfe-focus: #0f6cbd;
-  --kfe-folder: #dca100; --kfe-danger: #c50f1f;
+  --kfe-danger: #c50f1f;
 }
 .kfe-theme-outlook[data-kfe-mode="dark"] {
   --kfe-bg: #1f1f1f; --kfe-surface: #292929; --kfe-border: #424242;
   --kfe-text: #ffffff; --kfe-text-muted: #adadad;
   --kfe-brand: #479ef5; --kfe-brand-rgb: 71, 158, 245; --kfe-brand-contrast: #0a0a0a;
   --kfe-hover: #333333; --kfe-selected: #0f2a45; --kfe-focus: #479ef5;
-  --kfe-folder: #f2c661; --kfe-danger: #f1707b;
+  --kfe-danger: #f1707b;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -66,7 +65,7 @@
     --kfe-text: #ffffff; --kfe-text-muted: #adadad;
     --kfe-brand: #479ef5; --kfe-brand-rgb: 71, 158, 245; --kfe-brand-contrast: #0a0a0a;
     --kfe-hover: #333333; --kfe-selected: #0f2a45; --kfe-focus: #479ef5;
-    --kfe-folder: #f2c661; --kfe-danger: #f1707b;
+    --kfe-danger: #f1707b;
     color-scheme: dark;
   }
 }
@@ -95,12 +94,14 @@
 .kfe-row[aria-selected="true"], .kfe-tree-node[aria-selected="true"] { background: var(--kfe-selected); }
 .kfe-row-head { color: var(--kfe-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--kfe-bg); }
 .kfe-name { display: flex; align-items: center; gap: .5rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kfe-icon { font-size: 1.25rem; flex: none; }
-.kfe-icon.text-purple { color: #8764b8; } .kfe-icon.text-brown { color: #8e562e; } .kfe-icon.text-pink { color: #c239b3; } .kfe-icon.text-orange { color: #ca5010; }
-.kfe-folder-icon { color: var(--kfe-folder); }
+/* File icons are SVG symbols from icons/file-icons.svg (own colours, so they do not follow the theme tokens). */
+.kfe-icon { width: 1.5rem; height: 1.5rem; flex: none; }
+.kfe-tile .kfe-icon { width: 3rem; height: 3rem; }
+.kfe-tree-node .kfe-icon { width: 1rem; height: 1rem; }
+.kfe-details .kfe-icon { width: 2.5rem; height: 2.5rem; }
 .kfe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .75rem; padding: .75rem; }
 .kfe-tile { text-align: center; padding: .75rem .5rem; border-radius: var(--kfe-radius); overflow: hidden; }
-.kfe-tile:hover { background: var(--kfe-hover); } .kfe-tile .kfe-icon { font-size: 2.5rem; }
+.kfe-tile:hover { background: var(--kfe-hover); }
 .kfe-tree-node { display: flex; align-items: center; gap: .35rem; padding: .25rem .4rem; border-radius: var(--kfe-radius); cursor: pointer; }
 .kfe-tree-node:hover { background: var(--kfe-hover); }
 .kfe-details dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--kfe-text-muted); margin-top: .75rem; }

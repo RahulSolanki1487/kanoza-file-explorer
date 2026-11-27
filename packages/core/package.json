@@ -6,7 +6,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./file-explorer.css": "./src/file-explorer.css" },
-  "files": ["dist", "src/file-explorer.css"],
-  "scripts": { "build": "tsc -p tsconfig.json", "test": "vitest run" },
+  "files": ["dist", "src/file-explorer.css", "src/icons/file-icons.svg"],
+  "scripts": { "generate:icons": "node scripts/generate-sprite.mjs",
+    "build": "npm run generate:icons && tsc -p tsconfig.json", "test": "vitest run" },
   "devDependencies": { "typescript": "^5.9.0", "vitest": "^3.2.0" }
 }

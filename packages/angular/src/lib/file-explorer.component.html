@@ -59,7 +59,7 @@
           @for (item of state().visibleItems; track item.path) {
             <div class="kfe-row" role="row" tabindex="0" [attr.aria-selected]="state().selected?.path === item.path"
                  (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
-              <span class="kfe-name" [title]="item.path"><i [class]="iconClass(item)" aria-hidden="true"></i>{{ item.name }}</span>
+              <span class="kfe-name" [title]="item.path"><svg class="kfe-icon" width="24" height="24" aria-hidden="true"><use [attr.href]="iconHref(item, 24)" /></svg>{{ item.name }}</span>
               <span>{{ formatSize(item.size) }}</span>
               <span>{{ formatDate(item.modified) }}</span>
             </div>
@@ -71,7 +71,7 @@
             <div class="kfe-tile" tabindex="0" role="button" [attr.aria-selected]="state().selected?.path === item.path"
                  [style.background]="state().selected?.path === item.path ? 'var(--kfe-selected)' : null"
                  (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
-              <i [class]="iconClass(item)" aria-hidden="true"></i><div class="text-truncate" [title]="item.name">{{ item.name }}</div>
+              <svg class="kfe-icon" width="48" height="48" aria-hidden="true"><use [attr.href]="iconHref(item, 48)" /></svg><div class="text-truncate" [title]="item.name">{{ item.name }}</div>
             </div>
           }
         </div>
@@ -82,7 +82,7 @@
 
     <aside class="kfe-details" [class.kfe-open]="showDetails()" aria-label="Details">
       @if (state().selected; as item) {
-        <div class="d-flex align-items-center gap-2"><i [class]="iconClass(item)" aria-hidden="true"></i><strong class="text-break">{{ item.name }}</strong></div>
+        <div class="d-flex align-items-center gap-2"><svg class="kfe-icon" width="40" height="40" aria-hidden="true"><use [attr.href]="iconHref(item, 40)" /></svg><strong class="text-break">{{ item.name }}</strong></div>
         <dl>@for (row of detailRows(); track row[0]) { <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div> }</dl>
       } @else {
         <p style="color: var(--kfe-text-muted)">Select a file to see its details.</p>

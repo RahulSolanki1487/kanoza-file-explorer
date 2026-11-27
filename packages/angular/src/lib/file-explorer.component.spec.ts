@@ -25,6 +25,8 @@ describe('FileExplorerComponent', () => {
     await settle();
     expect(grid()).toContain('Q3-report.pdf');
 
+    expect(row('Q3-report.pdf').querySelector('use')!.getAttribute('href')).toBe('#kfe-pdf-sm'); // icon by file type
+    expect(document.getElementById('kfe-icon-sprite')).not.toBeNull();                          // sprite is in the page
     row('Q3-report.pdf').click();
     await settle();
     expect(el.querySelector('aside')!.textContent).toContain('Hot');

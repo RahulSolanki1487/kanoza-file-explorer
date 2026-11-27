@@ -11,7 +11,7 @@ const children = computed(() => props.state.treeChildren[props.path] ?? []);
       <button class="btn btn-sm p-0 border-0" :aria-label="expanded ? 'Collapse' : 'Expand'" @click="store.toggleExpand(path)">
         <i :class="['bi', expanded ? 'bi-chevron-down' : 'bi-chevron-right']" />
       </button>
-      <span class="text-truncate" @click="store.navigate(path)"><i class="bi bi-folder-fill kfe-folder-icon" aria-hidden="true" /> {{ name }}</span>
+      <span class="text-truncate" @click="store.navigate(path)"><svg class="kfe-icon" width="16" height="16" aria-hidden="true"><use href="#kfe-folder-sm" /></svg> {{ name }}</span>
     </div>
     <template v-if="expanded">
       <TreeNode v-for="c in children" :key="c.path" :store="store" :state="state" :path="c.path" :name="c.name" :depth="depth + 1" />

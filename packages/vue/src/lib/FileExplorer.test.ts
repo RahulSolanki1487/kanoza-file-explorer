@@ -17,7 +17,10 @@ describe('FileExplorer (Vue)', () => {
     await settle();
     expect(gridText(w)).toContain('Q3-report.pdf');
 
-    await w.findAll('[role="row"]').find((r) => r.text().includes('Q3-report.pdf'))!.trigger('click');
+    const pdfRow = w.findAll('[role="row"]').find((r) => r.text().includes('Q3-report.pdf'))!;
+    expect(pdfRow.find('use').attributes('href')).toBe('#kfe-pdf-sm');   // icon chosen by file type
+    expect(document.getElementById('kfe-icon-sprite')).not.toBeNull();   // sprite is in the page
+    await pdfRow.trigger('click');
     await settle();
     expect(w.find('aside').text()).toContain('Hot');
 

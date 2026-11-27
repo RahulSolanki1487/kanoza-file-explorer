@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import {
-  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, parentPath,
+  FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type FileItem, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
 } from '@kinora/file-explorer-core';
 import { useExplorerState } from './useExplorerStore';
@@ -33,7 +33,7 @@ const store = new FileExplorerStore({ provider: props.provider, initialPath: pro
 const state = useExplorerState(store);
 const showFilters = ref(false), showTree = ref(false), showDetails = ref(false);
 
-onMounted(() => void store.init());
+onMounted(() => { installFileIcons(); void store.init(); });
 onBeforeUnmount(() => store.dispose());
 watch(() => state.value.selected, (s) => emit('select', s));
 
@@ -111,7 +111,7 @@ function detailRows(item: FileItem): [string, string | undefined][] {
           </div>
           <div v-for="item in state.visibleItems" :key="item.path" class="kfe-row" role="row" tabindex="0" :aria-selected="state.selected?.path === item.path"
             @click="store.select(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
-            <span class="kfe-name" :title="item.path"><ItemIcon :item="item" :icons="store.icons" />{{ item.name }}</span>
+            <span class="kfe-name" :title="item.path"><ItemIcon :item="item" :icons="store.icons" :size="24" />{{ item.name }}</span>
             <span>{{ formatSize(item.size) }}</span>
             <span>{{ formatDate(item.modified) }}</span>
           </div>
@@ -120,7 +120,7 @@ function detailRows(item: FileItem): [string, string | undefined][] {
           <div v-for="item in state.visibleItems" :key="item.path" class="kfe-tile" tabindex="0" role="button" :aria-selected="state.selected?.path === item.path"
             :style="state.selected?.path === item.path ? { background: 'var(--kfe-selected)' } : undefined"
             @click="store.select(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
-            <ItemIcon :item="item" :icons="store.icons" /><div class="text-truncate" :title="item.name">{{ item.name }}</div>
+            <ItemIcon :item="item" :icons="store.icons" :size="48" /><div class="text-truncate" :title="item.name">{{ item.name }}</div>
           </div>
         </div>
         <div v-if="state.loading" class="p-3 text-center"><span class="spinner-border spinner-border-sm" role="status" aria-label="Loading" /></div>
@@ -129,7 +129,7 @@ function detailRows(item: FileItem): [string, string | undefined][] {
 
       <aside :class="['kfe-details', { 'kfe-open': showDetails }]" aria-label="Details">
         <template v-if="state.selected">
-          <div class="d-flex align-items-center gap-2"><ItemIcon :item="state.selected" :icons="store.icons" /><strong class="text-break">{{ state.selected.name }}</strong></div>
+          <div class="d-flex align-items-center gap-2"><ItemIcon :item="state.selected" :icons="store.icons" :size="40" /><strong class="text-break">{{ state.selected.name }}</strong></div>
           <dl><template v-for="[k, v] in detailRows(state.selected)" :key="k"><div v-if="v"><dt>{{ k }}</dt><dd>{{ v }}</dd></div></template></dl>
         </template>
         <p v-else style="color: var(--kfe-text-muted)">Select a file to see its details.</p>

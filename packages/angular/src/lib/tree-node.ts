@@ -10,7 +10,7 @@ import type { ExplorerState, FileExplorerStore } from '@kinora/file-explorer-cor
         <button class="btn btn-sm p-0 border-0" [attr.aria-label]="expanded() ? 'Collapse' : 'Expand'" (click)="store().toggleExpand(path())">
           <i class="bi" [class.bi-chevron-down]="expanded()" [class.bi-chevron-right]="!expanded()"></i>
         </button>
-        <span class="text-truncate" (click)="store().navigate(path())"><i class="bi bi-folder-fill kfe-folder-icon" aria-hidden="true"></i> {{ name() }}</span>
+        <span class="text-truncate" (click)="store().navigate(path())"><svg class="kfe-icon" width="16" height="16" aria-hidden="true"><use href="#kfe-folder-sm" /></svg> {{ name() }}</span>
       </div>
       @if (expanded()) {
         @for (c of children(); track c.path) {
