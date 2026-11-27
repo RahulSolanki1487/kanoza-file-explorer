@@ -42,10 +42,11 @@ export function FileExplorer({
 
   const crumbs = breadcrumbs(state.path, rootName);
   const sizeIndex = SIZES.findIndex((s) => s.min === state.filters.minSize && s.max === state.filters.maxSize);
+  const pick = (item: FileItem) => { void store.select(item); setShowDetails(true); };
   const open = (item: FileItem) => { void store.open(item); if (!item.isFolder) setShowDetails(true); };
   const rowKeys = (item: FileItem) => (e: KeyboardEvent) => {
     if (e.key === 'Enter') open(item);
-    else if (e.key === ' ') { e.preventDefault(); void store.select(item); }
+    else if (e.key === ' ') { e.preventDefault(); pick(item); }
     else if (e.key === 'Backspace') void store.navigate(parentPath(state.path));
   };
   const sortMark = (key: SortKey) => state.sort.key === key ? (state.sort.direction === 'asc' ? ' ▲' : ' ▼') : '';
@@ -113,7 +114,7 @@ export function FileExplorer({
               )}
               {state.visibleItems.map((item) => (
                 <div key={item.path} className="kfe-row" role="row" tabIndex={0} aria-selected={state.selected?.path === item.path}
-                  onClick={() => void store.select(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
+                  onClick={() => pick(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
                   <span className="kfe-name" title={item.path}>{icon(item, 24)}{item.name}</span>
                   <span>{formatSize(item.size)}</span>
                   <span>{formatDate(item.modified)}</span>
@@ -125,7 +126,7 @@ export function FileExplorer({
               {state.visibleItems.map((item) => (
                 <div key={item.path} className="kfe-tile" tabIndex={0} role="button" aria-selected={state.selected?.path === item.path}
                   style={state.selected?.path === item.path ? { background: 'var(--kfe-selected)' } : undefined}
-                  onClick={() => void store.select(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
+                  onClick={() => pick(item)} onDoubleClick={() => open(item)} onKeyDown={rowKeys(item)}>
                   {icon(item, 48)}<div className="text-truncate" title={item.name}>{item.name}</div>
                 </div>
               ))}

@@ -87,13 +87,17 @@ export class FileExplorerComponent {
     const { sort } = this.state();
     return sort.key === key ? (sort.direction === 'asc' ? ' ▲' : ' ▼') : '';
   }
+  protected pick(item: FileItem): void {
+    void this.store().select(item);
+    this.showDetails.set(true);
+  }
   protected open(item: FileItem): void {
     void this.store().open(item);
     if (!item.isFolder) this.showDetails.set(true);
   }
   protected rowKey(e: KeyboardEvent, item: FileItem): void {
     if (e.key === 'Enter') this.open(item);
-    else if (e.key === ' ') { e.preventDefault(); void this.store().select(item); }
+    else if (e.key === ' ') { e.preventDefault(); this.pick(item); }
     else if (e.key === 'Backspace') void this.store().navigate(parentPath(this.state().path));
   }
   protected up(): void { void this.store().navigate(parentPath(this.state().path)); }

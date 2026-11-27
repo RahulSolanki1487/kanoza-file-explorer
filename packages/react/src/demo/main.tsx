@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HttpFileProvider, createDemoProvider } from '@kinora/file-explorer-core';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -11,9 +11,10 @@ const api = new URLSearchParams(location.search).get('api');
 const provider = api ? new HttpFileProvider({ baseUrl: api }) : createDemoProvider();
 
 function Demo() {
-  const [mode, setMode] = useState<'light' | 'dark' | 'auto'>('light');
+  const [mode, setMode] = useState<'light' | 'dark' | 'auto'>((new URLSearchParams(location.search).get('mode') as 'light' | 'dark' | 'auto') ?? 'light');
+  useEffect(() => { document.documentElement.setAttribute('data-bs-theme', mode === 'dark' ? 'dark' : 'light'); }, [mode]);
   return (
-    <div className="container py-4" data-bs-theme={mode === 'dark' ? 'dark' : undefined}>
+    <div className="container py-4">
       <div className="d-flex align-items-center gap-3 mb-3">
         <h1 className="h4 m-0">File Explorer (React)</h1>
         <select className="form-select form-select-sm w-auto" aria-label="Theme mode" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>

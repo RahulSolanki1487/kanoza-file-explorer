@@ -38,7 +38,7 @@ export const DEFAULT_ICON_ALIASES: Record<string, string> = {
 };
 
 const FOLDER_RULE: IconRule = { kind: 'folder', extensions: [], label: 'Folder' };
-const OTHER_RULE: IconRule = { kind: 'other', extensions: [], label: 'File' };
+const OTHER_RULE: IconRule = { kind: 'other', extensions: [], label: 'Other file' };
 
 /** Sizes at or below this use the simplified "-sm" artwork (label only, thicker outline). */
 export const SMALL_ICON_MAX_PX = 24;

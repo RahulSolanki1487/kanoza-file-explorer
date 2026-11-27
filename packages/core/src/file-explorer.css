@@ -89,7 +89,14 @@
 }
 @media (min-width: 992px) { .kfe-panel-toggle { display: none !important; } }
 
-.kfe-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 160px; gap: .5rem; align-items: center; padding: .4rem .75rem; border-bottom: 1px solid var(--kfe-border); cursor: default; }
+.kfe-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 180px; gap: .5rem; align-items: center; padding: .4rem .75rem; border-bottom: 1px solid var(--kfe-border); cursor: default; }
+.kfe-row > :nth-child(n+2) { white-space: nowrap; }
+.kfe-row-head .btn-link { text-decoration: none; }
+/* Phones: keep names readable; the modified date is still in the details panel. */
+@media (max-width: 575.98px) {
+  .kfe-row { grid-template-columns: minmax(0, 1fr) 72px; }
+  .kfe-row > :nth-child(3) { display: none; }
+}
 .kfe-row:hover { background: var(--kfe-hover); }
 .kfe-row[aria-selected="true"], .kfe-tree-node[aria-selected="true"] { background: var(--kfe-selected); }
 .kfe-row-head { color: var(--kfe-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--kfe-bg); }

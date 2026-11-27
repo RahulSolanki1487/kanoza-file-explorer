@@ -58,7 +58,7 @@
           }
           @for (item of state().visibleItems; track item.path) {
             <div class="kfe-row" role="row" tabindex="0" [attr.aria-selected]="state().selected?.path === item.path"
-                 (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
+                 (click)="pick(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
               <span class="kfe-name" [title]="item.path"><svg class="kfe-icon" width="24" height="24" aria-hidden="true"><use [attr.href]="iconHref(item, 24)" /></svg>{{ item.name }}</span>
               <span>{{ formatSize(item.size) }}</span>
               <span>{{ formatDate(item.modified) }}</span>
@@ -70,7 +70,7 @@
           @for (item of state().visibleItems; track item.path) {
             <div class="kfe-tile" tabindex="0" role="button" [attr.aria-selected]="state().selected?.path === item.path"
                  [style.background]="state().selected?.path === item.path ? 'var(--kfe-selected)' : null"
-                 (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
+                 (click)="pick(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
               <svg class="kfe-icon" width="48" height="48" aria-hidden="true"><use [attr.href]="iconHref(item, 48)" /></svg><div class="text-truncate" [title]="item.name">{{ item.name }}</div>
             </div>
           }

@@ -41,10 +41,11 @@ const crumbs = () => breadcrumbs(state.value.path, props.rootName);
 const sizeIndex = () => Math.max(SIZES.findIndex((s) => s.min === state.value.filters.minSize && s.max === state.value.filters.maxSize), 0);
 const sortMark = (key: SortKey) => state.value.sort.key === key ? (state.value.sort.direction === 'asc' ? ' ▲' : ' ▼') : '';
 const filtersActive = () => hasActiveFilters(state.value.filters);
+function pick(item: FileItem) { void store.select(item); showDetails.value = true; }
 function open(item: FileItem) { void store.open(item); if (!item.isFolder) showDetails.value = true; }
 function rowKey(e: KeyboardEvent, item: FileItem) {
   if (e.key === 'Enter') open(item);
-  else if (e.key === ' ') { e.preventDefault(); void store.select(item); }
+  else if (e.key === ' ') { e.preventDefault(); pick(item); }
   else if (e.key === 'Backspace') void store.navigate(parentPath(state.value.path));
 }
 function toggleKind(kind: string) {
@@ -110,7 +111,7 @@ function detailRows(item: FileItem): [string, string | undefined][] {
             <button class="btn btn-link btn-sm p-0 text-start text-reset" @click="store.setSort('modified')">Modified{{ sortMark('modified') }}</button>
           </div>
           <div v-for="item in state.visibleItems" :key="item.path" class="kfe-row" role="row" tabindex="0" :aria-selected="state.selected?.path === item.path"
-            @click="store.select(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
+            @click="pick(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
             <span class="kfe-name" :title="item.path"><ItemIcon :item="item" :icons="store.icons" :size="24" />{{ item.name }}</span>
             <span>{{ formatSize(item.size) }}</span>
             <span>{{ formatDate(item.modified) }}</span>
@@ -119,7 +120,7 @@ function detailRows(item: FileItem): [string, string | undefined][] {
         <div v-else class="kfe-grid">
           <div v-for="item in state.visibleItems" :key="item.path" class="kfe-tile" tabindex="0" role="button" :aria-selected="state.selected?.path === item.path"
             :style="state.selected?.path === item.path ? { background: 'var(--kfe-selected)' } : undefined"
-            @click="store.select(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
+            @click="pick(item)" @dblclick="open(item)" @keydown="rowKey($event, item)">
             <ItemIcon :item="item" :icons="store.icons" :size="48" /><div class="text-truncate" :title="item.name">{{ item.name }}</div>
           </div>
         </div>
