@@ -1,0 +1,13 @@
+{
+  "name": "@kinora/file-explorer-core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic, read-only file explorer logic (state, filters, search, icons, HTTP provider).",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./file-explorer.css": "./src/file-explorer.css" },
+  "files": ["dist", "src/file-explorer.css", "src/icons/file-icons.svg"],
+  "scripts": { "generate:icons": "node scripts/generate-sprite.mjs",
+    "build": "npm run generate:icons && tsc -p tsconfig.json", "test": "vitest run" },
+  "devDependencies": { "typescript": "^5.9.0", "vitest": "^3.2.0" }
+}

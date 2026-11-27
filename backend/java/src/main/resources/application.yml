@@ -1,0 +1,8 @@
+storage:
+  provider: local            # local | azure | s3   (override with STORAGE_PROVIDER)
+  local-root: ../sample-files
+  page-size: 100
+spring:
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false

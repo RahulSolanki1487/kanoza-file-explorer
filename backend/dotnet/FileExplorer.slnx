@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FileExplorer.Api.Tests/FileExplorer.Api.Tests.csproj" />
+  <Project Path="FileExplorer.Api/FileExplorer.Api.csproj" />
+</Solution>
