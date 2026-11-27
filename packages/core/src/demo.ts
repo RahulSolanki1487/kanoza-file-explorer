@@ -1,5 +1,5 @@
-import { MemoryFileProvider } from './providers';
-import type { FileItem } from './types';
+import { MemoryFileProvider } from './providers.js';
+import type { FileItem } from './types.js';
 
 const KB = 1024, MB = 1024 * KB;
 const day = (n: number) => new Date(Date.UTC(2026, 10, 27) - n * 86_400_000).toISOString();

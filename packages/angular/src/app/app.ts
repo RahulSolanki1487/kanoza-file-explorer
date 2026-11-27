@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { HttpFileProvider, createDemoProvider } from '@kinora/file-explorer-core';
 import { FileExplorerComponent } from '../lib';
 
 @Component({
@@ -19,6 +19,8 @@ import { FileExplorerComponent } from '../lib';
   `,
 })
 export class App {
-  protected readonly provider = createDemoProvider();
+  // Add ?api=http://localhost:8081/api/files to the URL to browse a real backend instead of the sample data.
+  private readonly api = new URLSearchParams(location.search).get('api');
+  protected readonly provider = this.api ? new HttpFileProvider({ baseUrl: this.api }) : createDemoProvider();
   protected readonly mode = signal<'light' | 'dark' | 'auto'>('light');
 }

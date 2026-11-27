@@ -1,12 +1,14 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { HttpFileProvider, createDemoProvider } from '@kinora/file-explorer-core';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import '@kinora/file-explorer-core/file-explorer.css';
 import { FileExplorer } from '../lib';
 
-const provider = createDemoProvider();
+// Add ?api=http://localhost:8081/api/files to the URL to browse a real backend instead of the sample data.
+const api = new URLSearchParams(location.search).get('api');
+const provider = api ? new HttpFileProvider({ baseUrl: api }) : createDemoProvider();
 
 function Demo() {
   const [mode, setMode] = useState<'light' | 'dark' | 'auto'>('light');

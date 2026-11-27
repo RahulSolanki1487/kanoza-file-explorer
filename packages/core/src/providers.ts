@@ -1,4 +1,4 @@
-import type { FileItem, FileProvider, ListPage } from './types';
+import type { FileItem, FileProvider, ListPage } from './types.js';
 
 export type FetchLike = (input: string, init?: { headers?: Record<string, string>; signal?: AbortSignal }) =>
   Promise<{ ok: boolean; status: number; statusText: string; json(): Promise<unknown> }>;

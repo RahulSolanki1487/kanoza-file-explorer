@@ -1,8 +1,8 @@
-import { defaultIcons, type IconRegistry } from './icons';
-import { EMPTY_FILTERS, matchesFilters, matchesQuery, sortItems } from './query';
+import { defaultIcons, type IconRegistry } from './icons.js';
+import { EMPTY_FILTERS, matchesFilters, matchesQuery, sortItems } from './query.js';
 import type {
   ExplorerState, FileFilters, FileItem, FileProvider, SortKey, ViewMode,
-} from './types';
+} from './types.js';
 
 export interface StoreOptions {
   provider: FileProvider;

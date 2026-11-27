@@ -1,11 +1,13 @@
 import { createApp, defineComponent, h, ref } from 'vue';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { HttpFileProvider, createDemoProvider } from '@kinora/file-explorer-core';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import '@kinora/file-explorer-core/file-explorer.css';
 import { FileExplorer } from '../lib';
 
-const provider = createDemoProvider();
+// Add ?api=http://localhost:8081/api/files to the URL to browse a real backend instead of the sample data.
+const api = new URLSearchParams(location.search).get('api');
+const provider = api ? new HttpFileProvider({ baseUrl: api }) : createDemoProvider();
 const Demo = defineComponent(() => {
   const mode = ref<'light' | 'dark' | 'auto'>('light');
   return () => h('div', { class: 'container py-4', 'data-bs-theme': mode.value === 'dark' ? 'dark' : undefined }, [

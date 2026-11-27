@@ -1,5 +1,5 @@
-import type { IconRegistry } from './icons';
-import type { FileFilters, FileItem, ModifiedWithin, SortDirection, SortKey } from './types';
+import type { IconRegistry } from './icons.js';
+import type { FileFilters, FileItem, ModifiedWithin, SortDirection, SortKey } from './types.js';
 
 export const EMPTY_FILTERS: FileFilters = { kinds: [], modifiedWithin: 'any' };
 

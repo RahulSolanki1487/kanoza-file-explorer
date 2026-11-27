@@ -1,4 +1,4 @@
-import type { FileItem, FileKind } from './types';
+import type { FileItem, FileKind } from './types.js';
 
 export interface IconRule {
   kind: FileKind;
