@@ -1,0 +1,92 @@
+<div [class]="'kfe ' + themeClass()" [attr.data-kfe-mode]="mode()" [style.height]="height()" role="application" aria-label="File explorer">
+  <div class="kfe-toolbar">
+    <button class="btn btn-sm btn-outline-secondary" aria-label="Up one level" [disabled]="state().path === ''" (click)="up()"><i class="bi bi-arrow-up"></i></button>
+    <button class="btn btn-sm btn-outline-secondary" aria-label="Refresh" (click)="store().refresh()"><i class="bi bi-arrow-clockwise"></i></button>
+    <button class="btn btn-sm btn-outline-secondary kfe-panel-toggle" aria-label="Folders" [attr.aria-pressed]="showTree()" (click)="showTree.set(!showTree())"><i class="bi bi-diagram-3"></i></button>
+    <nav class="kfe-breadcrumbs" aria-label="Breadcrumb">
+      @for (c of crumbs(); track c.path; let i = $index; let last = $last) {
+        <span>@if (i > 0) { / }
+          @if (!last) { <a href="#" (click)="$event.preventDefault(); store().navigate(c.path)">{{ c.name }}</a> } @else { <strong>{{ c.name }}</strong> }
+        </span>
+      }
+    </nav>
+    <input class="form-control form-control-sm" style="max-width: 220px" type="search" placeholder="Search files" aria-label="Search files" [value]="state().query" (input)="store().setQuery(value($event))" />
+    <button class="btn btn-sm" [class.btn-primary]="filtersActive()" [class.btn-outline-secondary]="!filtersActive()" [attr.aria-pressed]="showFilters()" (click)="showFilters.set(!showFilters())"><i class="bi bi-funnel"></i> Filters</button>
+    <div class="btn-group btn-group-sm" role="group" aria-label="View">
+      <button class="btn btn-outline-secondary" [class.active]="state().view === 'details'" aria-label="Details view" (click)="store().setView('details')"><i class="bi bi-list-ul"></i></button>
+      <button class="btn btn-outline-secondary" [class.active]="state().view === 'grid'" aria-label="Grid view" (click)="store().setView('grid')"><i class="bi bi-grid"></i></button>
+    </div>
+    <button class="btn btn-sm btn-outline-secondary kfe-panel-toggle" aria-label="Details" [attr.aria-pressed]="showDetails()" (click)="showDetails.set(!showDetails())"><i class="bi bi-info-circle"></i></button>
+  </div>
+
+  @if (showFilters()) {
+    <div class="kfe-filters" role="group" aria-label="Filters">
+      @for (r of filterRules(); track r.kind) {
+        <button class="kfe-chip" [attr.aria-pressed]="state().filters.kinds.includes(r.kind)" (click)="toggleKind(r.kind)">{{ r.label }}</button>
+      }
+      <select class="form-select form-select-sm w-auto" aria-label="Modified" [value]="state().filters.modifiedWithin" (change)="store().setFilters({ modifiedWithin: $any(value($event)) })">
+        @for (m of modified; track m.value) { <option [value]="m.value" [selected]="state().filters.modifiedWithin === m.value">{{ m.label }}</option> }
+      </select>
+      <select class="form-select form-select-sm w-auto" aria-label="Size" (change)="setSize(value($event))">
+        @for (s of sizes; track s.label; let i = $index) { <option [value]="i" [selected]="sizeIndex() === i">{{ s.label }}</option> }
+      </select>
+      <button class="btn btn-sm btn-link" (click)="store().clearFilters()">Clear</button>
+    </div>
+  }
+
+  <div class="kfe-body">
+    <div class="kfe-tree" [class.kfe-open]="showTree()" role="tree" aria-label="Folders">
+      <kfe-tree-node [store]="store()" [state]="state()" path="" [name]="rootName()" [depth]="0" />
+    </div>
+
+    <div class="kfe-list" [attr.aria-busy]="state().loading">
+      @if (state().error) {
+        <div class="kfe-error" role="alert">{{ state().error }} <button class="btn btn-sm btn-link" (click)="store().refresh()">Retry</button></div>
+      } @else if (!state().loading && state().visibleItems.length === 0) {
+        <div class="p-4 text-center" style="color: var(--kfe-text-muted)">
+          @if (state().query || filtersActive()) { No matching files. <button class="btn btn-link btn-sm" (click)="clearAll()">Clear search and filters</button> } @else { This folder is empty. }
+        </div>
+      }
+      @if (state().view === 'details') {
+        <div role="grid">
+          @if (state().visibleItems.length) {
+            <div class="kfe-row kfe-row-head" role="row">
+              <button class="btn btn-link btn-sm p-0 text-start text-reset" (click)="store().setSort('name')">Name{{ sortMark('name') }}</button>
+              <button class="btn btn-link btn-sm p-0 text-start text-reset" (click)="store().setSort('size')">Size{{ sortMark('size') }}</button>
+              <button class="btn btn-link btn-sm p-0 text-start text-reset" (click)="store().setSort('modified')">Modified{{ sortMark('modified') }}</button>
+            </div>
+          }
+          @for (item of state().visibleItems; track item.path) {
+            <div class="kfe-row" role="row" tabindex="0" [attr.aria-selected]="state().selected?.path === item.path"
+                 (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
+              <span class="kfe-name" [title]="item.path"><i [class]="iconClass(item)" aria-hidden="true"></i>{{ item.name }}</span>
+              <span>{{ formatSize(item.size) }}</span>
+              <span>{{ formatDate(item.modified) }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="kfe-grid">
+          @for (item of state().visibleItems; track item.path) {
+            <div class="kfe-tile" tabindex="0" role="button" [attr.aria-selected]="state().selected?.path === item.path"
+                 [style.background]="state().selected?.path === item.path ? 'var(--kfe-selected)' : null"
+                 (click)="store().select(item)" (dblclick)="open(item)" (keydown)="rowKey($event, item)">
+              <i [class]="iconClass(item)" aria-hidden="true"></i><div class="text-truncate" [title]="item.name">{{ item.name }}</div>
+            </div>
+          }
+        </div>
+      }
+      @if (state().loading) { <div class="p-3 text-center"><span class="spinner-border spinner-border-sm" role="status" aria-label="Loading"></span></div> }
+      @if (state().nextToken && !state().loading) { <div class="p-3 text-center"><button class="btn btn-sm btn-outline-primary" (click)="store().loadMore()">Load more</button></div> }
+    </div>
+
+    <aside class="kfe-details" [class.kfe-open]="showDetails()" aria-label="Details">
+      @if (state().selected; as item) {
+        <div class="d-flex align-items-center gap-2"><i [class]="iconClass(item)" aria-hidden="true"></i><strong class="text-break">{{ item.name }}</strong></div>
+        <dl>@for (row of detailRows(); track row[0]) { <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div> }</dl>
+      } @else {
+        <p style="color: var(--kfe-text-muted)">Select a file to see its details.</p>
+      }
+    </aside>
+  </div>
+</div>

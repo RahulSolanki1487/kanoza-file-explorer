@@ -1,0 +1,20 @@
+import { createApp, defineComponent, h, ref } from 'vue';
+import { createDemoProvider } from '@kinora/file-explorer-core';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import '@kinora/file-explorer-core/file-explorer.css';
+import { FileExplorer } from '../lib';
+
+const provider = createDemoProvider();
+const Demo = defineComponent(() => {
+  const mode = ref<'light' | 'dark' | 'auto'>('light');
+  return () => h('div', { class: 'container py-4', 'data-bs-theme': mode.value === 'dark' ? 'dark' : undefined }, [
+    h('div', { class: 'd-flex align-items-center gap-3 mb-3' }, [
+      h('h1', { class: 'h4 m-0' }, 'File Explorer (Vue)'),
+      h('select', { class: 'form-select form-select-sm w-auto', 'aria-label': 'Theme mode', value: mode.value, onChange: (e: Event) => (mode.value = (e.target as HTMLSelectElement).value as typeof mode.value) },
+        ['light', 'dark', 'auto'].map((m) => h('option', { value: m }, m[0].toUpperCase() + m.slice(1)))),
+    ]),
+    h(FileExplorer, { provider, mode: mode.value }),
+  ]);
+});
+createApp(Demo).mount('#app');

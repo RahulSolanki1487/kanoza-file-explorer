@@ -1,0 +1,128 @@
+/*
+ * Kinora File Explorer: theme tokens and base styles. Requires Bootstrap 5.3 and Bootstrap Icons.
+ *
+ * HOW THEMING WORKS
+ *   - Every colour, font and radius is a --kfe-* token. Components never use literal colours.
+ *   - The component root is  <div class="kfe {themeClass}" data-kfe-mode="light|dark|auto">.
+ *   - `themeClass` is an input on every component. It defaults to "kfe-theme-outlook".
+ *   - To brand it, write your own theme class that sets the tokens below (see the end of this file).
+ *   - Light/dark: the mode attribute picks the palette; "auto" follows the operating system.
+ */
+
+/* ---- 1. Token contract (fallbacks when no theme class is given: the Outlook light palette) ---- */
+.kfe {
+  --kfe-font: 'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --kfe-radius: 4px;
+  --kfe-bg: #ffffff;            /* main list area */
+  --kfe-surface: #faf9f8;       /* toolbar, tree, details panel */
+  --kfe-border: #e1dfdd;
+  --kfe-text: #242424;
+  --kfe-text-muted: #616161;
+  --kfe-brand: #0f6cbd;         /* links, focus ring, primary buttons, active chips */
+  --kfe-brand-contrast: #ffffff;
+  --kfe-hover: #f5f5f5;
+  --kfe-selected: #ebf3fc;      /* selected row / tree node */
+  --kfe-focus: #0f6cbd;
+  --kfe-folder: #dca100;        /* folder icon colour */
+  --kfe-danger: #c50f1f;
+
+  font-family: var(--kfe-font);
+  background: var(--kfe-bg);
+  color: var(--kfe-text);
+  border: 1px solid var(--kfe-border);
+  border-radius: var(--kfe-radius);
+
+  /* Re-point Bootstrap's own variables so its buttons, inputs and dropdowns inside the explorer follow the theme. */
+  --bs-body-bg: var(--kfe-bg);
+  --bs-body-color: var(--kfe-text);
+  --bs-secondary-color: var(--kfe-text-muted);
+  --bs-border-color: var(--kfe-border);
+  --bs-primary: var(--kfe-brand);
+  --bs-primary-rgb: var(--kfe-brand-rgb, 15, 108, 189);
+  --bs-link-color: var(--kfe-brand);
+  --bs-tertiary-bg: var(--kfe-hover);
+  --bs-border-radius: var(--kfe-radius);
+}
+
+/* ---- 2. Built-in theme: Outlook (Fluent) ---- */
+.kfe-theme-outlook { /* light is the default palette above; repeated so the class is self-contained */
+  --kfe-bg: #ffffff; --kfe-surface: #faf9f8; --kfe-border: #e1dfdd;
+  --kfe-text: #242424; --kfe-text-muted: #616161;
+  --kfe-brand: #0f6cbd; --kfe-brand-rgb: 15, 108, 189; --kfe-brand-contrast: #ffffff;
+  --kfe-hover: #f5f5f5; --kfe-selected: #ebf3fc; --kfe-focus: #0f6cbd;
+  --kfe-folder: #dca100; --kfe-danger: #c50f1f;
+}
+.kfe-theme-outlook[data-kfe-mode="dark"] {
+  --kfe-bg: #1f1f1f; --kfe-surface: #292929; --kfe-border: #424242;
+  --kfe-text: #ffffff; --kfe-text-muted: #adadad;
+  --kfe-brand: #479ef5; --kfe-brand-rgb: 71, 158, 245; --kfe-brand-contrast: #0a0a0a;
+  --kfe-hover: #333333; --kfe-selected: #0f2a45; --kfe-focus: #479ef5;
+  --kfe-folder: #f2c661; --kfe-danger: #f1707b;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .kfe-theme-outlook[data-kfe-mode="auto"] {
+    --kfe-bg: #1f1f1f; --kfe-surface: #292929; --kfe-border: #424242;
+    --kfe-text: #ffffff; --kfe-text-muted: #adadad;
+    --kfe-brand: #479ef5; --kfe-brand-rgb: 71, 158, 245; --kfe-brand-contrast: #0a0a0a;
+    --kfe-hover: #333333; --kfe-selected: #0f2a45; --kfe-focus: #479ef5;
+    --kfe-folder: #f2c661; --kfe-danger: #f1707b;
+    color-scheme: dark;
+  }
+}
+
+/* ---- 3. Layout and components (token-only, no literal colours) ---- */
+.kfe { display: flex; flex-direction: column; min-height: 320px; overflow: hidden; }
+.kfe-toolbar, .kfe-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; background: var(--kfe-surface); border-bottom: 1px solid var(--kfe-border); }
+.kfe-breadcrumbs { flex: 1 1 200px; min-width: 0; color: var(--kfe-text-muted); }
+.kfe-breadcrumbs a { color: var(--kfe-brand); text-decoration: none; }
+.kfe-breadcrumbs a:hover { text-decoration: underline; }
+.kfe-body { display: grid; grid-template-columns: 220px minmax(0, 1fr) 280px; flex: 1; min-height: 0; }
+.kfe-tree, .kfe-details { background: var(--kfe-surface); padding: .5rem; overflow: auto; }
+.kfe-tree { border-right: 1px solid var(--kfe-border); }
+.kfe-details { border-left: 1px solid var(--kfe-border); }
+.kfe-list { overflow: auto; min-width: 0; }
+/* Small screens: panels are hidden until the toolbar buttons add .kfe-open. */
+@media (max-width: 991.98px) {
+  .kfe-body { grid-template-columns: minmax(0, 1fr); }
+  .kfe-tree, .kfe-details { display: none; border: 0; border-bottom: 1px solid var(--kfe-border); max-height: 45vh; }
+  .kfe-tree.kfe-open, .kfe-details.kfe-open { display: block; }
+}
+@media (min-width: 992px) { .kfe-panel-toggle { display: none !important; } }
+
+.kfe-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 160px; gap: .5rem; align-items: center; padding: .4rem .75rem; border-bottom: 1px solid var(--kfe-border); cursor: default; }
+.kfe-row:hover { background: var(--kfe-hover); }
+.kfe-row[aria-selected="true"], .kfe-tree-node[aria-selected="true"] { background: var(--kfe-selected); }
+.kfe-row-head { color: var(--kfe-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--kfe-bg); }
+.kfe-name { display: flex; align-items: center; gap: .5rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kfe-icon { font-size: 1.25rem; flex: none; }
+.kfe-icon.text-purple { color: #8764b8; } .kfe-icon.text-brown { color: #8e562e; } .kfe-icon.text-pink { color: #c239b3; } .kfe-icon.text-orange { color: #ca5010; }
+.kfe-folder-icon { color: var(--kfe-folder); }
+.kfe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .75rem; padding: .75rem; }
+.kfe-tile { text-align: center; padding: .75rem .5rem; border-radius: var(--kfe-radius); overflow: hidden; }
+.kfe-tile:hover { background: var(--kfe-hover); } .kfe-tile .kfe-icon { font-size: 2.5rem; }
+.kfe-tree-node { display: flex; align-items: center; gap: .35rem; padding: .25rem .4rem; border-radius: var(--kfe-radius); cursor: pointer; }
+.kfe-tree-node:hover { background: var(--kfe-hover); }
+.kfe-details dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--kfe-text-muted); margin-top: .75rem; }
+.kfe-details dd { margin: 0; overflow-wrap: anywhere; }
+.kfe-chip { border: 1px solid var(--kfe-border); border-radius: 999px; padding: .1rem .7rem; background: var(--kfe-bg); color: var(--kfe-text); font-size: .85rem; }
+.kfe-chip[aria-pressed="true"] { background: var(--kfe-brand); border-color: var(--kfe-brand); color: var(--kfe-brand-contrast); }
+.kfe-error { color: var(--kfe-danger); padding: .75rem; }
+.kfe :focus-visible { outline: 2px solid var(--kfe-focus); outline-offset: 1px; }
+
+/*
+ * ---- 4. EXAMPLE: your own brand theme ----
+ * Copy this block, rename the class, change the values, then pass it as `themeClass="acme-theme"`.
+ * Only the tokens you set change; everything else falls back to the contract in section 1.
+ *
+ * .acme-theme {
+ *   --kfe-font: 'Inter', sans-serif;
+ *   --kfe-brand: #7a1fa2; --kfe-brand-rgb: 122, 31, 162; --kfe-selected: #f3e8fa; --kfe-focus: #7a1fa2;
+ *   --kfe-radius: 8px;
+ * }
+ * .acme-theme[data-kfe-mode="dark"] {
+ *   --kfe-bg: #14101a; --kfe-surface: #1c1624; --kfe-border: #3a2f48; --kfe-text: #f4eefb;
+ *   --kfe-brand: #c58df0; --kfe-brand-rgb: 197, 141, 240; --kfe-brand-contrast: #14101a; --kfe-selected: #2b1f3b; color-scheme: dark;
+ * }
+ * For "auto" mode, repeat the dark block inside @media (prefers-color-scheme: dark) { .acme-theme[data-kfe-mode="auto"] { ... } }
+ */
