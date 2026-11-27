@@ -8,5 +8,8 @@
     "build:core": "npm run build -w @kinora/file-explorer-core",
     "test": "npm run test -w @kinora/file-explorer-core && npm run test -w @kinora/file-explorer-react && npm run test -w @kinora/file-explorer-vue && npm run test -w @kinora/file-explorer-angular -- --no-watch",
     "build": "npm run build:core && npm run build -w @kinora/file-explorer-react && npm run build -w @kinora/file-explorer-vue && npm run build -w @kinora/file-explorer-angular"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
   }
 }
