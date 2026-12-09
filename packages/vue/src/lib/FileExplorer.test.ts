@@ -1,6 +1,6 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { createDemoProvider } from '@kanoza/file-explorer-core';
 import FileExplorer from './FileExplorer.vue';
 
 const settle = async () => { await flushPromises(); await new Promise((r) => setTimeout(r, 0)); await flushPromises(); };

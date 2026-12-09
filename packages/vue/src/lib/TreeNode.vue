@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { ExplorerState, FileExplorerStore } from '@kinora/file-explorer-core';
+import type { ExplorerState, FileExplorerStore } from '@kanoza/file-explorer-core';
 const props = defineProps<{ store: FileExplorerStore; state: ExplorerState; path: string; name: string; depth: number }>();
 const expanded = computed(() => props.state.expanded.includes(props.path));
 const children = computed(() => props.state.treeChildren[props.path] ?? []);

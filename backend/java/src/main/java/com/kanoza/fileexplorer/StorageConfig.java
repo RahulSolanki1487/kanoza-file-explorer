@@ -1,11 +1,11 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 import com.azure.storage.blob.BlobContainerClient;
 import com.azure.storage.blob.BlobContainerClientBuilder;
-import com.kinora.fileexplorer.storage.AzureBlobStorageProvider;
-import com.kinora.fileexplorer.storage.LocalStorageProvider;
-import com.kinora.fileexplorer.storage.S3StorageProvider;
-import com.kinora.fileexplorer.storage.StorageProvider;
+import com.kanoza.fileexplorer.storage.AzureBlobStorageProvider;
+import com.kanoza.fileexplorer.storage.LocalStorageProvider;
+import com.kanoza.fileexplorer.storage.S3StorageProvider;
+import com.kanoza.fileexplorer.storage.StorageProvider;
 import java.net.URI;
 import java.nio.file.Path;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

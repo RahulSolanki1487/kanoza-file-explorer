@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import {
   FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type FileItem, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
-} from '@kinora/file-explorer-core';
+} from '@kanoza/file-explorer-core';
 import { useExplorerState } from './useExplorerStore';
 import TreeNode from './TreeNode.vue';
 import ItemIcon from './ItemIcon.vue';

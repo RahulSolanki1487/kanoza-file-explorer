@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -16,10 +16,10 @@ import com.azure.storage.blob.BlobContainerClient;
 import com.azure.storage.blob.models.AccessTier;
 import com.azure.storage.blob.models.BlobItem;
 import com.azure.storage.blob.models.BlobItemProperties;
-import com.kinora.fileexplorer.storage.AzureBlobStorageProvider;
-import com.kinora.fileexplorer.storage.LocalStorageProvider;
-import com.kinora.fileexplorer.storage.PathNormalizer;
-import com.kinora.fileexplorer.storage.S3StorageProvider;
+import com.kanoza.fileexplorer.storage.AzureBlobStorageProvider;
+import com.kanoza.fileexplorer.storage.LocalStorageProvider;
+import com.kanoza.fileexplorer.storage.PathNormalizer;
+import com.kanoza.fileexplorer.storage.S3StorageProvider;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;

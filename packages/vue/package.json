@@ -1,11 +1,11 @@
 {
-  "name": "@kinora/file-explorer-vue",
+  "name": "@kanoza/file-explorer-vue",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": { "dev": "vite", "build": "vue-tsc --noEmit && vite build", "test": "vitest run" },
   "dependencies": {
-    "@kinora/file-explorer-core": "*",
+    "@kanoza/file-explorer-core": "*",
     "bootstrap": "^5.3.0", "bootstrap-icons": "^1.13.0", "vue": "^3.5.0"
   },
   "devDependencies": {

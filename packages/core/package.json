@@ -1,5 +1,5 @@
 {
-  "name": "@kinora/file-explorer-core",
+  "name": "@kanoza/file-explorer-core",
   "version": "0.1.0",
   "description": "Framework-agnostic, read-only file explorer logic (state, filters, search, icons, HTTP provider).",
   "type": "module",

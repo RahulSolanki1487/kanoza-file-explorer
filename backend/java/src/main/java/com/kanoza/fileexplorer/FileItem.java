@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;

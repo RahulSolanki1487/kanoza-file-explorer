@@ -1,6 +1,6 @@
-package com.kinora.fileexplorer.storage;
+package com.kanoza.fileexplorer.storage;
 
-import com.kinora.fileexplorer.InvalidPathException;
+import com.kanoza.fileexplorer.InvalidPathException;
 import java.util.Arrays;
 import java.util.List;
 

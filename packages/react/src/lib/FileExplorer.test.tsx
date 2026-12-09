@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { createDemoProvider } from '@kanoza/file-explorer-core';
 import { FileExplorer } from './FileExplorer';
 
 describe('<FileExplorer>', () => {

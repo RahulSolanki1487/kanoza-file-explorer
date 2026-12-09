@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, signal } from '@angular/core';
-import { HttpFileProvider, createDemoProvider } from '@kinora/file-explorer-core';
+import { HttpFileProvider, createDemoProvider } from '@kanoza/file-explorer-core';
 import { FileExplorerComponent } from '../lib';
 
 @Component({
