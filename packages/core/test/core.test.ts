@@ -126,6 +126,33 @@ describe('FileExplorerStore', () => {
     expect(noSearch.state.visibleItems.map((i) => i.name)).toEqual(['readme.md']);
   });
 
+  it('restores the full list, and notifies subscribers, when the search text is cleared', async () => {
+    const s = make();
+    await s.init();
+    const seen: string[][] = [];
+    s.subscribe((st) => seen.push(st.visibleItems.map((i) => i.name)));
+    s.setQuery('old');
+    await vi.waitFor(() => expect(s.state.visibleItems.map((i) => i.path)).toEqual(['docs/archive/old.zip']));
+    s.setQuery('');
+    expect(s.state.visibleItems.map((i) => i.name)).toEqual(['docs', 'photo.PNG', 'readme.md']);
+    // what a component renders is the last notification, so it must be the full list too
+    expect(seen.at(-1)).toEqual(['docs', 'photo.PNG', 'readme.md']);
+  });
+
+  it('does not let a slow search result overwrite a cleared search box', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const mem = new MemoryFileProvider(data);
+    const s = make({ list: (p, t) => mem.list(p, t), search: async (q, p) => { await gate; return mem.search(q, p); } });
+    await s.init();
+    s.setQuery('old');
+    await new Promise((r) => setTimeout(r, 10)); // debounce fired, request in flight
+    s.setQuery('');
+    release();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(s.state.visibleItems.map((i) => i.name)).toEqual(['docs', 'photo.PNG', 'readme.md']);
+  });
+
   it('ignores stale responses from a slower earlier navigation', async () => {
     let release!: () => void;
     const slow = new Promise<void>((r) => (release = r));

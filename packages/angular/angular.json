@@ -62,7 +62,14 @@
               "buildTarget": "angular:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "@kinora/file-explorer-core"
+              ]
+            }
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

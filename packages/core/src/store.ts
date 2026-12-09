@@ -104,14 +104,12 @@ export class FileExplorerStore {
   }
 
   setQuery(query: string): void {
-    this.patch({ query });
     this.clearSearch();
-    if (query.trim() === '' || !this.provider.search) {
-      this.searchResults = null;
-      this.recompute();
-      return;
-    }
-    this.searchTimer = setTimeout(() => void this.runSearch(query), this.debounceMs);
+    const serverSearch = query.trim() !== '' && this.provider.search !== undefined;
+    // Drop earlier results before publishing, so subscribers see the reset (empty box or local filtering).
+    if (!serverSearch) this.searchResults = null;
+    this.patch({ query });
+    if (serverSearch) this.searchTimer = setTimeout(() => void this.runSearch(query), this.debounceMs);
   }
 
   setFilters(filters: Partial<FileFilters>): void {
