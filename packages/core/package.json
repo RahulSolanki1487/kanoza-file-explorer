@@ -1,13 +1,60 @@
 {
   "name": "@kanoza/file-explorer-core",
   "version": "0.1.0",
-  "description": "Framework-agnostic, read-only file explorer logic (state, filters, search, icons, HTTP provider).",
+  "description": "Framework-agnostic, read-only file explorer logic (state, filters, search, icons, HTTP provider). Used by the React, Vue and Angular components.",
+  "keywords": [
+    "file-explorer",
+    "file-manager",
+    "read-only",
+    "bootstrap",
+    "azure-blob-storage",
+    "aws-s3",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Rahul Solanki",
+  "homepage": "https://github.com/RahulSolanki1487/kanoza-file-explorer#readme",
+  "bugs": {
+    "url": "https://github.com/RahulSolanki1487/kanoza-file-explorer/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RahulSolanki1487/kanoza-file-explorer.git",
+    "directory": "packages/core"
+  },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./file-explorer.css": "./src/file-explorer.css" },
-  "files": ["dist", "src/file-explorer.css", "src/icons/file-icons.svg"],
-  "scripts": { "generate:icons": "node scripts/generate-sprite.mjs",
-    "build": "npm run generate:icons && tsc -p tsconfig.json", "test": "vitest run" },
-  "devDependencies": { "typescript": "^5.9.0", "vitest": "^3.2.0" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./file-explorer.css": "./src/file-explorer.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/file-explorer.css",
+    "src/icons/file-icons.svg"
+  ],
+  "scripts": {
+    "generate:icons": "node scripts/generate-sprite.mjs",
+    "build": "npm run generate:icons && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
 }

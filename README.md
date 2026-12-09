@@ -11,7 +11,7 @@ Angular / React / Vue component  ->  @kanoza/file-explorer-core  ->  HTTP API (P
 | Folder | What it is |
 |---|---|
 | `packages/core` | Framework-neutral logic: state, search, filters, sort, paging, icons, theme CSS, HTTP provider |
-| `packages/react`, `packages/vue`, `packages/angular` | The three components, each with a demo app |
+| `packages/react`, `packages/vue`, `packages/angular` | The three components, each with a demo app. Angular's publishable library is `packages/angular/lib` |
 | `backend/python`, `backend/dotnet`, `backend/java` | Equivalent read-only APIs. See [backend/README.md](backend/README.md) |
 | `docs/screenshots` | The images below, one folder per framework |
 
@@ -75,14 +75,31 @@ http://localhost:5173/?api=http://localhost:8081/api/files
 http://localhost:5173/?mode=dark
 ```
 
+## Install
+
+| Framework | Install | Package |
+|---|---|---|
+| React 19 | `npm i @kanoza/file-explorer-react bootstrap bootstrap-icons` | [npm](https://www.npmjs.com/package/@kanoza/file-explorer-react) |
+| Vue 3.5 | `npm i @kanoza/file-explorer-vue bootstrap bootstrap-icons` | [npm](https://www.npmjs.com/package/@kanoza/file-explorer-vue) |
+| Angular 22 | `npm i @kanoza/file-explorer-angular bootstrap bootstrap-icons` | [npm](https://www.npmjs.com/package/@kanoza/file-explorer-angular) |
+| Any / custom | `npm i @kanoza/file-explorer-core` | [npm](https://www.npmjs.com/package/@kanoza/file-explorer-core) |
+
+Each framework package installs `@kanoza/file-explorer-core` for you. Bootstrap and Bootstrap Icons are peer dependencies, so your app controls their versions.
+
 ## Use it in your app
 
-The components are not published to npm yet: copy `packages/<framework>/src/lib` into your app (it depends on `@kanoza/file-explorer-core`, bootstrap and bootstrap-icons).
+Load the styles once (Bootstrap Icons are used for the toolbar buttons):
+
+```ts
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import '@kanoza/file-explorer-core/file-explorer.css';
+```
 
 ```tsx
 // React
 import { HttpFileProvider } from '@kanoza/file-explorer-core';
-import { FileExplorer } from './lib';
+import { FileExplorer } from '@kanoza/file-explorer-react';
 
 const provider = new HttpFileProvider({ baseUrl: '/api/files', headers: { Authorization: `Bearer ${token}` } });
 <FileExplorer provider={provider} mode="auto" />
@@ -90,15 +107,20 @@ const provider = new HttpFileProvider({ baseUrl: '/api/files', headers: { Author
 
 ```vue
 <!-- Vue 3 -->
+<script setup>
+import { FileExplorer } from '@kanoza/file-explorer-vue';
+</script>
 <FileExplorer :provider="provider" mode="auto" @select="onSelect" />
 ```
 
+```ts
+// Angular (standalone): add FileExplorerComponent from '@kanoza/file-explorer-angular' to imports
+```
 ```html
-<!-- Angular (standalone) -->
 <kfe-file-explorer [provider]="provider" mode="auto" (selected)="onSelect($event)" />
 ```
 
-Load the styles once: Bootstrap 5.3, `@kanoza/file-explorer-core/file-explorer.css` (Bootstrap Icons are used for toolbar buttons).
+(In Angular, load the three stylesheets with `@import` in `styles.css` instead.)
 
 | Prop | Default | Meaning |
 |---|---|---|
@@ -144,6 +166,10 @@ cd backend/dotnet && dotnet test
 cd backend/java && mvn test
 ```
 
+## Releasing
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for versioning and the npm publish steps. CI runs the tests and library builds on every pull request.
+
 ## Regenerating the screenshots
 
 With a demo running:
@@ -159,3 +185,7 @@ This writes `details.png`, `filters.png`, `grid-view.png`, `search.png`, `dark-p
 - Cloud search scans keys under the folder (stops after 50,000 keys or 200 hits). For very large buckets, add a search index behind the same route.
 - The sample backends have no authentication. Add it where marked in each backend.
 - Azure Blob and S3 providers are tested with mocks, not against real accounts.
+
+## License
+
+[MIT](LICENSE)

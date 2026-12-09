@@ -9,3 +9,5 @@ __pycache__/
 .venv/
 .vs/
 .idea/
+
+demo-dist/

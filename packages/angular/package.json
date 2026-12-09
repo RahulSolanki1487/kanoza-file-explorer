@@ -1,5 +1,5 @@
 {
-  "name": "@kanoza/file-explorer-angular",
+  "name": "@kanoza/file-explorer-angular-demo",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
