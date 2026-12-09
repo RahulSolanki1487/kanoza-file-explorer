@@ -8,6 +8,8 @@ Three equivalent implementations of the same HTTP contract. Pick the language yo
 | `dotnet/` | ASP.NET Core minimal API (.NET 10) | `dotnet run --project FileExplorer.Api --urls http://localhost:8081` | `dotnet test` |
 | `java/` | Spring Boot 3 (Java 17) | `mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081` | `mvn test` |
 
+Step-by-step setup (run a backend, connect a component, or use your own API): [docs/GETTING-STARTED.md](../docs/GETTING-STARTED.md).
+
 ## Contract
 
 | Route | Response |
