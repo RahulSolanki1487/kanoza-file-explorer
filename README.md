@@ -75,6 +75,8 @@ http://localhost:5173/?api=http://localhost:8081/api/files
 http://localhost:5173/?mode=dark
 ```
 
+> **New here?** Follow the step-by-step guide: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md). It covers running our sample backend and connecting your own API.
+
 ## Install
 
 | Framework | Install | Package |
@@ -142,6 +144,9 @@ Every colour, the font and the corner radius are tokens. Write a class that sets
 Then pass `themeClass="acme-theme"`. The full token list is at the top of [file-explorer.css](packages/core/src/file-explorer.css).
 
 ### Your own data source
+
+Step-by-step, with a full mapping example: [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md#route-b-bring-your-own-api).
+
 
 Implement three methods (only `list` is required). There are no write methods by design.
 
