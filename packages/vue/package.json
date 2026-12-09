@@ -1,6 +1,6 @@
 {
   "name": "@kanoza/file-explorer-vue",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Read-only file explorer for Vue 3: Bootstrap 5, Outlook light/dark theme, search, filters, metadata. Browses Azure Blob, S3 or local disk via an HTTP API.",
   "keywords": [
     "file-explorer",
@@ -49,7 +49,7 @@
     "prepublishOnly": "npm run build:lib && npm test"
   },
   "dependencies": {
-    "@kanoza/file-explorer-core": "^0.1.0"
+    "@kanoza/file-explorer-core": "^1.0.0"
   },
   "peerDependencies": {
     "vue": "^3.5.0",
