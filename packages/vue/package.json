@@ -1,15 +1,71 @@
 {
   "name": "@kanoza/file-explorer-vue",
   "version": "0.1.0",
-  "private": true,
+  "description": "Read-only file explorer for Vue 3: Bootstrap 5, Outlook light/dark theme, search, filters, metadata. Browses Azure Blob, S3 or local disk via an HTTP API.",
+  "keywords": [
+    "file-explorer",
+    "file-manager",
+    "read-only",
+    "bootstrap",
+    "azure-blob-storage",
+    "aws-s3",
+    "vue",
+    "vue3"
+  ],
+  "license": "MIT",
+  "author": "Rahul Solanki",
+  "homepage": "https://github.com/RahulSolanki1487/kanoza-file-explorer#readme",
+  "bugs": {
+    "url": "https://github.com/RahulSolanki1487/kanoza-file-explorer/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RahulSolanki1487/kanoza-file-explorer.git",
+    "directory": "packages/vue"
+  },
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vue-tsc --noEmit && vite build", "test": "vitest run" },
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build --outDir demo-dist",
+    "build:lib": "vite build -c vite.lib.config.ts && vue-tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build:lib && npm test"
+  },
   "dependencies": {
-    "@kanoza/file-explorer-core": "*",
-    "bootstrap": "^5.3.0", "bootstrap-icons": "^1.13.0", "vue": "^3.5.0"
+    "@kanoza/file-explorer-core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "bootstrap": "^5.3.0",
+    "bootstrap-icons": "^1.13.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.0", "@vue/test-utils": "^2.4.0", "jsdom": "^26.0.0",
-    "typescript": "^5.9.0", "vite": "^7.0.0", "vitest": "^3.2.0", "vue-tsc": "^3.0.0"
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.0.0",
+    "bootstrap": "^5.3.0",
+    "bootstrap-icons": "^1.13.0",
+    "vue": "^3.5.0"
   }
 }

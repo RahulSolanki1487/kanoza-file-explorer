@@ -2,12 +2,14 @@
   "name": "kanoza-file-explorer",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "packages/angular/lib"
   ],
   "scripts": {
     "build:core": "npm run build -w @kanoza/file-explorer-core",
-    "test": "npm run test -w @kanoza/file-explorer-core && npm run test -w @kanoza/file-explorer-react && npm run test -w @kanoza/file-explorer-vue && npm run test -w @kanoza/file-explorer-angular -- --no-watch",
-    "build": "npm run build:core && npm run build -w @kanoza/file-explorer-react && npm run build -w @kanoza/file-explorer-vue && npm run build -w @kanoza/file-explorer-angular"
+    "test": "npm run test -w @kanoza/file-explorer-core && npm run test -w @kanoza/file-explorer-react && npm run test -w @kanoza/file-explorer-vue && npm run test -w @kanoza/file-explorer-angular-demo -- --no-watch",
+    "build": "npm run build:core && npm run build -w @kanoza/file-explorer-react && npm run build -w @kanoza/file-explorer-vue && npm run build -w @kanoza/file-explorer-angular-demo",
+    "build:libs": "npm run build:core && npm run build:lib -w @kanoza/file-explorer-react && npm run build:lib -w @kanoza/file-explorer-vue && npm run build -w @kanoza/file-explorer-angular"
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0"
