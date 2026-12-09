@@ -12,7 +12,7 @@ from .settings import Settings
 def create_app(provider: StorageProvider | None = None, settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     provider = provider or create_provider(settings)
-    app = FastAPI(title="Kinora File Explorer API (read-only)")
+    app = FastAPI(title="Kanoza File Explorer API (read-only)")
     # Auth hook: add a dependency here (e.g. validate a bearer token) and pass it to the routes' `dependencies=`.
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET"], allow_headers=["*"])
 

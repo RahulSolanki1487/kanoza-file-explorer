@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;

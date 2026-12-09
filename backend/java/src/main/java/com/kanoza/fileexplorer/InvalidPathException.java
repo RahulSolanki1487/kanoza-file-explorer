@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer;
+package com.kanoza.fileexplorer;
 
 /** The requested path is malformed or escapes the storage root (HTTP 400). */
 public class InvalidPathException extends RuntimeException {

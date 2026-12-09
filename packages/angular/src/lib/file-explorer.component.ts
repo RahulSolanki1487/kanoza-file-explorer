@@ -4,7 +4,7 @@ import {
 import {
   FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type ExplorerState, type FileItem, type FileKind, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
-} from '@kinora/file-explorer-core';
+} from '@kanoza/file-explorer-core';
 import { TreeNodeComponent } from './tree-node';
 
 const MODIFIED: { value: ModifiedWithin; label: string }[] = [

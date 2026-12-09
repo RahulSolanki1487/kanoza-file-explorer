@@ -1,7 +1,7 @@
-package com.kinora.fileexplorer.web;
+package com.kanoza.fileexplorer.web;
 
-import com.kinora.fileexplorer.InvalidPathException;
-import com.kinora.fileexplorer.NotFoundException;
+import com.kanoza.fileexplorer.InvalidPathException;
+import com.kanoza.fileexplorer.NotFoundException;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

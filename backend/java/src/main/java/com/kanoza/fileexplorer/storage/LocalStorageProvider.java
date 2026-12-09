@@ -1,9 +1,9 @@
-package com.kinora.fileexplorer.storage;
+package com.kanoza.fileexplorer.storage;
 
-import com.kinora.fileexplorer.FileItem;
-import com.kinora.fileexplorer.InvalidPathException;
-import com.kinora.fileexplorer.ListPage;
-import com.kinora.fileexplorer.NotFoundException;
+import com.kanoza.fileexplorer.FileItem;
+import com.kanoza.fileexplorer.InvalidPathException;
+import com.kanoza.fileexplorer.ListPage;
+import com.kanoza.fileexplorer.NotFoundException;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;

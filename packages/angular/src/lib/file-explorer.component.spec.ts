@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { createDemoProvider } from '@kinora/file-explorer-core';
+import { createDemoProvider } from '@kanoza/file-explorer-core';
 import { FileExplorerComponent } from './file-explorer.component';
 
 async function make(inputs: Record<string, unknown> = {}) {

@@ -1,5 +1,5 @@
 import { onBeforeUnmount, shallowRef, type ShallowRef } from 'vue';
-import type { ExplorerState, FileExplorerStore } from '@kinora/file-explorer-core';
+import type { ExplorerState, FileExplorerStore } from '@kanoza/file-explorer-core';
 
 /** Bridges the framework-neutral store into a Vue ref. */
 export function useExplorerState(store: FileExplorerStore): ShallowRef<ExplorerState> {

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore, type KeyboardEvent 
 import {
   FileExplorerStore, breadcrumbs, formatDate, formatSize, hasActiveFilters, installFileIcons, parentPath,
   type FileItem, type FileProvider, type IconRegistry, type ModifiedWithin, type SortKey,
-} from '@kinora/file-explorer-core';
+} from '@kanoza/file-explorer-core';
 
 export interface FileExplorerProps {
   provider: FileProvider;

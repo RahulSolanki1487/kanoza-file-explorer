@@ -66,7 +66,7 @@
           "options": {
             "prebundle": {
               "exclude": [
-                "@kinora/file-explorer-core"
+                "@kanoza/file-explorer-core"
               ]
             }
           }

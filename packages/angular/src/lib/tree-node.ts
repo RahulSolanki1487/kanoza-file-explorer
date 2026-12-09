@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { ExplorerState, FileExplorerStore } from '@kinora/file-explorer-core';
+import type { ExplorerState, FileExplorerStore } from '@kanoza/file-explorer-core';
 
 @Component({
   selector: 'kfe-tree-node',

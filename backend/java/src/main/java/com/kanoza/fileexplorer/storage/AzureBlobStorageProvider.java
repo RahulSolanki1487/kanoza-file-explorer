@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer.storage;
+package com.kanoza.fileexplorer.storage;
 
 import com.azure.core.exception.HttpResponseException;
 import com.azure.core.http.rest.PagedResponse;
@@ -6,9 +6,9 @@ import com.azure.storage.blob.BlobContainerClient;
 import com.azure.storage.blob.models.BlobItem;
 import com.azure.storage.blob.models.BlobProperties;
 import com.azure.storage.blob.models.ListBlobsOptions;
-import com.kinora.fileexplorer.FileItem;
-import com.kinora.fileexplorer.ListPage;
-import com.kinora.fileexplorer.NotFoundException;
+import com.kanoza.fileexplorer.FileItem;
+import com.kanoza.fileexplorer.ListPage;
+import com.kanoza.fileexplorer.NotFoundException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

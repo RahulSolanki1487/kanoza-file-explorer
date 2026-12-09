@@ -1,4 +1,4 @@
-package com.kinora.fileexplorer.storage;
+package com.kanoza.fileexplorer.storage;
 
 import java.util.Locale;
 import java.util.Map;

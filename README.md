@@ -1,11 +1,11 @@
-# Kinora File Explorer
+# Kanoza File Explorer
 
 A **read-only** file explorer component for **Angular, React and Vue**, styled with Bootstrap 5 and an Outlook-style light/dark theme. It browses Azure Blob Storage, AWS S3 or a local disk through a small HTTP API, with reference backends in **Python, C# and Java**.
 
 You can browse, search, filter and inspect files. There is no upload, create, rename or delete anywhere in the UI or the API.
 
 ```
-Angular / React / Vue component  ->  @kinora/file-explorer-core  ->  HTTP API (Python | C# | Java)  ->  Local | Azure Blob | S3
+Angular / React / Vue component  ->  @kanoza/file-explorer-core  ->  HTTP API (Python | C# | Java)  ->  Local | Azure Blob | S3
 ```
 
 | Folder | What it is |
@@ -63,8 +63,8 @@ Requires Node 20+.
 npm install
 npm run build:core
 
-npm run dev -w @kinora/file-explorer-react          # http://localhost:5173
-npm run dev -w @kinora/file-explorer-vue -- --port 5174   # http://localhost:5174
+npm run dev -w @kanoza/file-explorer-react          # http://localhost:5173
+npm run dev -w @kanoza/file-explorer-vue -- --port 5174   # http://localhost:5174
 cd packages/angular && npx ng serve                 # http://localhost:4200
 ```
 
@@ -77,11 +77,11 @@ http://localhost:5173/?mode=dark
 
 ## Use it in your app
 
-The components are not published to npm yet: copy `packages/<framework>/src/lib` into your app (it depends on `@kinora/file-explorer-core`, bootstrap and bootstrap-icons).
+The components are not published to npm yet: copy `packages/<framework>/src/lib` into your app (it depends on `@kanoza/file-explorer-core`, bootstrap and bootstrap-icons).
 
 ```tsx
 // React
-import { HttpFileProvider } from '@kinora/file-explorer-core';
+import { HttpFileProvider } from '@kanoza/file-explorer-core';
 import { FileExplorer } from './lib';
 
 const provider = new HttpFileProvider({ baseUrl: '/api/files', headers: { Authorization: `Bearer ${token}` } });
@@ -98,7 +98,7 @@ const provider = new HttpFileProvider({ baseUrl: '/api/files', headers: { Author
 <kfe-file-explorer [provider]="provider" mode="auto" (selected)="onSelect($event)" />
 ```
 
-Load the styles once: Bootstrap 5.3, `@kinora/file-explorer-core/file-explorer.css` (Bootstrap Icons are used for toolbar buttons).
+Load the styles once: Bootstrap 5.3, `@kanoza/file-explorer-core/file-explorer.css` (Bootstrap Icons are used for toolbar buttons).
 
 | Prop | Default | Meaning |
 |---|---|---|
@@ -133,7 +133,7 @@ interface FileProvider {
 
 ## File type icons
 
-Icons come from the SVG sheet in [packages/core/src/icons/file-icons.svg](packages/core/src/icons/file-icons.svg): detailed artwork above 24px, simplified `-sm` artwork at 24px and below. To add or replace an icon, edit the sheet and run `npm run generate:icons -w @kinora/file-explorer-core`. Symbol ids are prefixed with `kfe-` so they cannot clash with your page.
+Icons come from the SVG sheet in [packages/core/src/icons/file-icons.svg](packages/core/src/icons/file-icons.svg): detailed artwork above 24px, simplified `-sm` artwork at 24px and below. To add or replace an icon, edit the sheet and run `npm run generate:icons -w @kanoza/file-explorer-core`. Symbol ids are prefixed with `kfe-` so they cannot clash with your page.
 
 ## Tests
 

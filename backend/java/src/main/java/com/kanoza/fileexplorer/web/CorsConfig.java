@@ -1,6 +1,6 @@
-package com.kinora.fileexplorer.web;
+package com.kanoza.fileexplorer.web;
 
-import com.kinora.fileexplorer.StorageProperties;
+import com.kanoza.fileexplorer.StorageProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

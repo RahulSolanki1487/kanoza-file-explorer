@@ -1,11 +1,11 @@
-package com.kinora.fileexplorer.web;
+package com.kanoza.fileexplorer.web;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.kinora.fileexplorer.FileItem;
-import com.kinora.fileexplorer.InvalidPathException;
-import com.kinora.fileexplorer.ListPage;
-import com.kinora.fileexplorer.StorageProperties;
-import com.kinora.fileexplorer.storage.StorageProvider;
+import com.kanoza.fileexplorer.FileItem;
+import com.kanoza.fileexplorer.InvalidPathException;
+import com.kanoza.fileexplorer.ListPage;
+import com.kanoza.fileexplorer.StorageProperties;
+import com.kanoza.fileexplorer.storage.StorageProvider;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
