@@ -1,6 +1,6 @@
 {
   "name": "@kanoza/file-explorer-core",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Framework-agnostic, read-only file explorer logic (state, filters, search, icons, HTTP provider). Used by the React, Vue and Angular components.",
   "keywords": [
     "file-explorer",
