@@ -1,12 +1,12 @@
 name: Publish to npm
 # Runs when a GitHub release is published. Needs the repository secret NPM_TOKEN
 # (an npm automation token with publish rights to the @kanoza scope).
+# Provenance is off because npm only supports it for public source repositories. Once the repo is public, add `id-token: write` under permissions and `--provenance` to the publish commands.
 on:
   release:
     types: [published]
 permissions:
   contents: read
-  id-token: write   # npm provenance
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -19,10 +19,10 @@ jobs:
       - run: npm test
       - run: npm run build:libs
       # Core first: the framework packages depend on it.
-      - run: npm publish --provenance -w @kanoza/file-explorer-core
+      - run: npm publish -w @kanoza/file-explorer-core
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
-      - run: npm publish --provenance -w @kanoza/file-explorer-react -w @kanoza/file-explorer-vue
+      - run: npm publish -w @kanoza/file-explorer-react -w @kanoza/file-explorer-vue
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
-      - run: npm publish --provenance
+      - run: npm publish
         working-directory: packages/angular/lib/dist
         env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
